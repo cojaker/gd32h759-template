@@ -1,0 +1,15 @@
+Diagnostics:
+  Suppress:
+    - unused-includes
+
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m7
+    - -mthumb
+    - -DGD32H7XX
+    - -D__ARMCC_VERSION=6120000
+    - -IC:/Users/tan'zheng/Desktop/Template/Firmware/CMSIS/GD/GD32H7xx/Include
+    - -IC:/Users/tan'zheng/Desktop/Template/Firmware/GD32H7xx_standard_peripheral/Include
+    - -IC:/Users/tan'zheng/Desktop/Template/User
+    - -isystemC:/Keil_v5/ARM/ARMCLANG/include
