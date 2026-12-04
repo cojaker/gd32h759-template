@@ -714,6 +714,21 @@
               <FilePath>..\User\sdram.c</FilePath>
             </File>
             <File>
+              <FileName>screen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\screen.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_lcd_display.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\bsp_lcd_display.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_lcd_draw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\bsp_lcd_draw.c</FilePath>
+            </File>
+            <File>
               <FileName>systick.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\systick.c</FilePath>

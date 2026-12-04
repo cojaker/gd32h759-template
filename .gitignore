@@ -1,4 +1,4 @@
-# ---- Keil ç¼–è¯‘äº§ç‰© ----
+# ---- Keil ±àÒë²úÎï ----
 Project/Output/
 Project/Listings/
 *.o
@@ -15,12 +15,12 @@ Project/Listings/
 *.sct
 *.uvguix.*
 
-# ---- æ—¥å¿—ä¸å¤‡ä»½ ----
+# ---- ÈÕÖ¾Óë±¸·İ ----
 Project/JLinkLog.txt
 *.log
 *.bak
 *.bak_*
 
-# ---- å·¥å…·ä¸ä¸´æ—¶ç›®å½• ----
+# ---- ¹¤¾ßÓëÁÙÊ±Ä¿Â¼ ----
 .uploads/
 .embeddedskills/
