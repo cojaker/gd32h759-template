@@ -714,6 +714,21 @@
               <FilePath>..\User\sdram.c</FilePath>
             </File>
             <File>
+              <FileName>mpu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\mpu.c</FilePath>
+            </File>
+            <File>
+              <FileName>i2c_soft.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\i2c_soft.c</FilePath>
+            </File>
+            <File>
+              <FileName>touch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\touch.c</FilePath>
+            </File>
+            <File>
               <FileName>screen.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\screen.c</FilePath>

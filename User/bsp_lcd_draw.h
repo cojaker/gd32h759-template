@@ -39,6 +39,9 @@ uint8_t LCD_Draw_Config(void);
 
 
 void Test_Fill_Full_Color(uint32_t color);
+void LCD_DrawPixel(uint16_t Xpos, uint16_t Ypos, uint32_t RGB_Code);
+void LCD_Fill_Rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint32_t color);
+void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint32_t color);
 void Lcd_Display_Character(uint16_t x, uint16_t y, char character, uint8_t font_size, uint32_t text_color);
 void Lcd_Display_String(uint16_t start_x, uint16_t start_y, uint16_t area_width, uint16_t area_height,
                         uint8_t font_size, const char *text, uint32_t text_color);

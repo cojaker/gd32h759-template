@@ -353,3 +353,52 @@ uint32_t LCD_Get_Active_Format(void)
 {
     return (lcd_active_layer == 0) ? USB_PIXEL_FORMAT : LAYER1_PIXEL_FORMAT;
 }
+/* 图层1 窗口配置：在 480x272 屏上开一个 (x,y) 起点、w*h 大小的叠加窗口
+ * 说明：显存仍按整屏宽度（480 像素）排列，只是把窗口左上角对应到显存中的 (x,y)，
+ *       这样绘图函数可以继续用屏幕绝对坐标，不需要换算成窗口内坐标 */
+void LCD_Layer1_Window_Config(uint16_t x, uint16_t y, uint16_t w, uint16_t h)
+{
+    tli_layer_parameter_struct tli_layer1_init_struct;
+    uint32_t screen_width;
+    uint32_t fb_offset;
+
+    param = Screen_Get_Param(Screen_Get_Item());
+    screen_width = param->pixel_width;
+
+    /* 边界保护：窗口不能超出屏幕 */
+    if ((x + w) > param->pixel_width) {
+        w = param->pixel_width - x;
+    }
+    if ((y + h) > param->pixel_height) {
+        h = param->pixel_height - y;
+    }
+
+    /* 窗口在屏幕上的位置 */
+    tli_layer1_init_struct.layer_window_leftpos = param->hsw + param->hbp + x;
+    tli_layer1_init_struct.layer_window_rightpos = param->hsw + param->hbp + x + w - 1;
+    tli_layer1_init_struct.layer_window_toppos = param->vsw + param->vbp + y;
+    tli_layer1_init_struct.layer_window_bottompos = param->vsw + param->vbp + y + h - 1;
+
+    /* 像素格式 ARGB1555，带 Alpha 位才能和图层0融合 */
+    tli_layer1_init_struct.layer_ppf = LAYER1_PIXEL_FORMAT;
+    tli_layer1_init_struct.layer_sa = 0xff;
+    tli_layer1_init_struct.layer_default_blue = 0x00;
+    tli_layer1_init_struct.layer_default_green = 0x00;
+    tli_layer1_init_struct.layer_default_red = 0x00;
+    tli_layer1_init_struct.layer_default_alpha = 0;
+
+    /* 混合因子：像素 Alpha × 常量 Alpha */
+    tli_layer1_init_struct.layer_acf1 = LAYER_ACF1_PASA;
+    tli_layer1_init_struct.layer_acf2 = LAYER_ACF2_PASA;
+
+    /* 显存起点：整屏显存中 (x,y) 对应的地址，行跨度仍按整屏宽度 */
+    fb_offset = ((uint32_t)y * screen_width + x) * 2U;
+    tli_layer1_init_struct.layer_frame_bufaddr = LTDC_LAYER1_FRAMEBUFFER + fb_offset;
+    tli_layer1_init_struct.layer_frame_line_length = ((uint32_t)w * 2U + 3U);
+    tli_layer1_init_struct.layer_frame_buf_stride_offset = (screen_width * 2U);
+    tli_layer1_init_struct.layer_frame_total_line_number = h;
+
+    tli_layer_init(LAYER1, &tli_layer1_init_struct);
+    tli_layer_enable(LAYER1);
+    tli_reload_config(TLI_REQUEST_RELOAD_EN);
+}

@@ -530,3 +530,50 @@ void Lcd_Display_Chinese_String(uint16_t start_x, uint16_t start_y,
 }
 
 /*********************************************END OF FILE**********************/
+
+/* 在指定矩形内填充颜色（作用于当前图层） */
+void LCD_Fill_Rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint32_t color)
+{
+    uint16_t i;
+    uint16_t j;
+    uint16_t screen_width = LCD_Get_Active_Width();
+    uint16_t screen_height = LCD_Get_Active_Height();
+
+    for (j = 0; j < h; j++) {
+        if ((y + j) >= screen_height) {
+            break;
+        }
+        for (i = 0; i < w; i++) {
+            if ((x + i) >= screen_width) {
+                break;
+            }
+            LCD_DrawPixel(x + i, y + j, color);
+        }
+    }
+}
+/* 两点之间画直线（Bresenham 算法），作用于当前图层 */
+void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint32_t color)
+{
+    int16_t dx = (x1 > x0) ? (int16_t)(x1 - x0) : (int16_t)(x0 - x1);
+    int16_t dy = (y1 > y0) ? (int16_t)(y1 - y0) : (int16_t)(y0 - y1);
+    int16_t sx = (x0 < x1) ? 1 : -1;
+    int16_t sy = (y0 < y1) ? 1 : -1;
+    int16_t err = dx - dy;
+    int16_t e2;
+
+    while (1) {
+        LCD_DrawPixel(x0, y0, color);
+        if ((x0 == x1) && (y0 == y1)) {
+            break;
+        }
+        e2 = err * 2;
+        if (e2 > -dy) {
+            err -= dy;
+            x0 = (uint16_t)((int16_t)x0 + sx);
+        }
+        if (e2 < dx) {
+            err += dx;
+            y0 = (uint16_t)((int16_t)y0 + sy);
+        }
+    }
+}

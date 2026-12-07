@@ -7,8 +7,8 @@
 #define LTDC_LAYER0_FRAMEBUFFER     SDRAM_BASE_ADDR
 #define USB_PIXEL_FORMAT            LAYER_PPF_RGB565
 
-/* 图层1：叠加层，显存放在图层0之后 1MB 处；ARGB1555 才能做像素级 Alpha 融合 */
-#define LTDC_LAYER1_FRAMEBUFFER     (SDRAM_BASE_ADDR + 0x00100000U)
+/* 图层1：叠加层，显存在图层0之后 512KB 处；必须落在 MPU 配置的 1MB 非缓存区内 */
+#define LTDC_LAYER1_FRAMEBUFFER     (SDRAM_BASE_ADDR + 0x00080000U)
 #define LAYER1_PIXEL_FORMAT         LAYER_PPF_ARGB1555
 
 //红色数据线
@@ -156,6 +156,7 @@ uint16_t LCD_Get_Layer0_Height(void);
 uint32_t LCD_Get_Layer0_FrameBuffer(void);
 
 void LCD_Layer1_Init(void);
+void LCD_Layer1_Window_Config(uint16_t x, uint16_t y, uint16_t w, uint16_t h);
 void LCD_Select_Layer(uint8_t layer);
 uint8_t LCD_Get_Active_Layer(void);
 uint32_t LCD_Get_Active_FrameBuffer(void);
